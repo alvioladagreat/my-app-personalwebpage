@@ -1,0 +1,154 @@
+@import "tailwindcss";
+
+/* Retro color palette */
+:root {
+  --background: #0f0f1a;
+  --foreground: #e6e6ff;
+  --accent: #00ffd5;
+  --secondary: #ff00aa;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: "Courier New", monospace;
+}
+
+/* Retro effects */
+.retro-box {
+  border: 2px solid var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+}
+
+.retro-text {
+  text-shadow: 0 0 8px var(--accent);
+}
+
+.retro-button {
+  border: 2px solid var(--foreground);
+  padding: 0.5rem 1.25rem;
+  text-transform: uppercase;
+  transition: all 0.2s ease;
+}
+
+.retro-button:hover {
+  background: var(--accent);
+  color: black;
+  box-shadow: 0 0 10px var(--accent);
+}
+
+
+/* Pac-Man Animation */
+.pacman {
+  width: 0;
+  height: 0;
+  border-top: 25px solid #ffd700;
+  border-right: 25px solid transparent;
+  border-bottom: 25px solid #ffd700;
+  border-left: 25px solid #ffd700;
+  border-radius: 25px;
+  animation: chomp 0.4s infinite;
+}
+
+@keyframes chomp {
+  0% {
+    border-right-color: transparent;
+  }
+  50% {
+    border-right-color: #ffd700;
+  }
+  100% {
+    border-right-color: transparent;
+  }
+}
+
+.pacman-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 2rem;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  background: #fff;
+  border-radius: 50%;
+  animation: moveDots 1.5s linear infinite;
+}
+
+@keyframes moveDots {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+
+/* 🌥️ Moving Clouds Background */
+
+.clouds {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  z-index: -1;
+}
+
+.cloud {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 50px;
+  filter: blur(2px);
+  animation: moveClouds linear infinite;
+}
+
+/* Cloud shapes */
+.cloud::before,
+.cloud::after {
+  content: "";
+  position: absolute;
+  background: inherit;
+  border-radius: 50%;
+}
+
+.cloud::before {
+  width: 60%;
+  height: 60%;
+  top: -30%;
+  left: 10%;
+}
+
+.cloud::after {
+  width: 50%;
+  height: 50%;
+  top: -20%;
+  right: 15%;
+}
+
+/* 🐦 Flappy Bird Animation */
+
+.flappy-bird {
+  position: fixed;
+  width: 60px;
+  height: 45px;
+  background: url('https://i.imgur.com/9DzYhB7.png') no-repeat center/contain;
+  z-index: -1;
+  filter: drop-shadow(0 0 3px #ffcc00);
+  animation: flyAcross linear infinite;
+}
+
+@keyframes flyAcross {
+  0% {
+    left: -100px;
+    transform: rotate(10deg);
+  }
+  50% {
+    transform: rotate(-10deg);
+  }
+  100% {
+    left: 110vw;
+    transform: rotate(10deg);
+  }
+}
